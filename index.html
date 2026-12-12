@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>扶養控除・特定親族特別控除チェッカー｜親の節税額＆子のバイト収入別</title>
+<meta name="description" content="令和8年12月施行の改正（136万円・197万円）対応。扶養控除・特定親族特別控除の節税額を1円単位で試算。完全クライアントサイド。">
+<link rel="stylesheet" href="style.css"></head>
+<body><main>
+<h1>扶養控除・特定親族特別控除チェッカー</h1>
+<p class="lead">親の節税額と、子のバイト収入別の変化を試算（令和8年12月施行の改正想定）。入力はブラウザ内だけで処理され、外部送信しません。</p>
+<p class="badge">参考目安（2026年12月時点）｜概算であり税務相談ではありません。最終判断は国税庁・自治体の情報で確認してください。</p>
+
+<section><h2>扶養する親（申告者）</h2>
+<label>年収（給与・円）<input id="gross" type="number" inputmode="numeric" min="0"></label>
+<label>給与以外の所得（円）<input id="otherIncome" type="number" inputmode="numeric" min="0"></label>
+<label>社会保険料の入力方法
+<select id="socMode"><option value="rate">年収比（%）</option><option value="amount">年額（円）</option></select></label>
+<label id="socRateW">社保料率（%）<span class="badge sm">参考目安</span><input id="socRate" type="number" step="0.1" min="0"></label>
+<label id="socAmountW" hidden>社保料 年額（円）<input id="socAmount" type="number" inputmode="numeric" min="0"></label>
+<label>住民税所得割率（%）<span class="badge sm">参考目安</span><input id="resRate" type="number" step="0.1" min="0"></label>
+<label>その他の所得控除・所得税用（円）<input id="otherDedInc" type="number" inputmode="numeric" min="0"></label>
+<label>その他の所得控除・住民税用（円）<input id="otherDedRes" type="number" inputmode="numeric" min="0"></label>
+</section>
+
+<section><h2>扶養親族</h2><div id="deps"></div>
+<button type="button" id="addDep">＋ 親族を追加</button></section>
+
+<section><h2>共働き比較</h2>
+<label class="row"><input id="cmpOn" type="checkbox"> 親Bと比較する</label>
+<label id="grossBW" hidden>親B 年収（円）<span class="badge sm">参考目安</span><input id="grossB" type="number" inputmode="numeric" min="0"></label></section>
+
+<section id="result" aria-live="polite"><h2>結果</h2><div id="out"></div></section>
+<section id="curveSec"><h2>子のバイト収入別（1人目の親族）</h2><div id="curve"></div></section>
+
+<section class="links"><h2>関連リンク</h2><ul>
+<li><a href="https://note.com/wotaby" target="_blank" rel="noopener">note解説記事（note.com/wotaby）</a></li>
+<li><a href="https://www.amazon.co.jp/s?k=%E6%89%B6%E9%A4%8A%E6%8E%A7%E9%99%A4+%E7%89%B9%E5%AE%9A%E8%A6%AA%E6%97%8F%E7%89%B9%E5%88%A5%E6%8E%A7%E9%99%A4+%E5%B9%B4%E6%9C%AB%E8%AA%BF%E6%95%B4&amp;tag=henachokoo09-22" target="_blank" rel="noopener sponsored">Amazonで関連書籍を探す（アソシエイトリンク）</a></li>
+<li><a href="../parttime-social-insurance-wall-checker/">パート・学生の社会保険の壁チェッカー</a></li>
+<li><a href="../spouse-tax-social-insurance-checker/">配偶者控除チェッカー</a></li></ul></section>
+
+<button type="button" id="reset" class="reset">入力をすべてリセット</button>
+<p class="note">一次情報：国税庁 No.1180・No.1177・No.1410・No.1199、総務省、各自治体の公表資料。端数処理は整数演算（切捨て）です。</p>
+</main>
+<script src="calc.js"></script><script src="app.js"></script></body></html>
